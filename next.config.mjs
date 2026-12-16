@@ -1,4 +1,14 @@
 /** @type {import('next').NextConfig} */
+const isDev = process.env.NODE_ENV !== "production";
+
+const scriptSrc = isDev
+  ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
+  : "script-src 'self' 'unsafe-inline'";
+
+const connectSrc = isDev
+  ? "connect-src 'self' ws: wss: http://localhost:* https://localhost:* capacitor:"
+  : "connect-src 'self' capacitor:";
+
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -35,7 +45,7 @@ const nextConfig = {
           {
             key: "Content-Security-Policy",
             value:
-              "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' data:; connect-src 'self' https: http: capacitor:; frame-ancestors 'self';",
+              `default-src 'self'; ${scriptSrc}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' data:; ${connectSrc}; frame-ancestors 'self';`,
           },
         ],
       },
